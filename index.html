@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Physical AI Lab: 시각을 넘어 물리적 세계에서 행동하는 인공지능 시뮬레이터">
+    <title>Physical AI Lab: 행동하는 AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div id="noise"></div>
+    <nav class="navbar">
+        <a href="#home" class="logo" style="text-decoration: none; cursor: pointer;">
+            <i data-lucide="cpu"></i>
+            <span>PHYSICAL AI LAB</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">홈</a></li>
+            <li><a href="#hero">피지컬 AI란?</a></li>
+            <li><a href="#anatomy">핵심 기술</a></li>
+            <li><a href="#challenge">장벽과 돌파구</a></li>
+            <li><a href="#future">미래 전망</a></li>
+            <li><a href="#quiz">퀴즈</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="themeToggle" class="action-btn" title="Toggle Theme"><i data-lucide="sun"></i></button>
+        </div>
+    </nav>
+
+    <!-- Section 0: Home -->
+    <section id="home" class="section home-section active-section">
+        <div class="home-content">
+            <h1 class="home-title">PHYSICAL AI</h1>
+            <p class="home-oneliner">단순한 코드(가상)를 넘어, 실제 물리적 세계의 문제를 해결하며 '행동'하는 차세대 인공지능</p>
+            
+            <div class="home-gallery">
+                <img src="assets/robot_lab_1781600829952.png" alt="Physical AI Robot Lab" class="home-img zoomable" onclick="openLightbox(this.src)" />
+                <img src="assets/robot_action_1781600846701.png" alt="Physical AI Robot Action" class="home-img zoomable" onclick="openLightbox(this.src)" />
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: Hero -->
+    <section id="hero" class="section hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">보는 AI, 그리는 AI를 넘어 <br><span class="highlight">행동하는 AI</span>의 시대로</h1>
+            <p class="hero-subtitle">가상 공간의 환각을 극복하고, 현실의 중력과 마찰력을 지배하라.</p>
+            
+            <div class="split-screen">
+                <div class="card gen-ai-card" id="genAiBtn">
+                    <div class="card-header">
+                        <i data-lucide="image"></i>
+                        <h3>생성형 AI</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>AI에게 "플라스틱 병"을 부탁한다면?</p>
+                        <div class="visual-area" id="genAiVisual">
+                            <span class="placeholder-text">Click to Draw</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="vs-badge">VS</div>
+                
+                <div class="card physical-ai-card" id="phyAiBtn">
+                    <div class="card-header">
+                        <i data-lucide="bot"></i>
+                        <h3>피지컬 AI</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>AI에게 "플라스틱 병"을 부탁한다면?</p>
+                        <div class="visual-area" id="phyAiVisual">
+                            <span class="placeholder-text">Click to Act</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="trend-badge">
+                <div class="trend-header"><i data-lucide="flame"></i> CES 2026 트렌드: 피지컬 AI의 ChatGPT 모멘트</div>
+                <div class="trend-content">
+                    엔비디아 Cosmos, 보스턴 다이내믹스 Atlas, LG전자 CLOiD. <br>
+                    "2024년이 '말하는 AI'였다면, 2026년은 '행동하는 AI(Walking AI)'의 원년입니다."
+                </div>
+            </div>
+            
+            <p class="section-desc" style="margin-top:30px;">기존 AI는 말실수(환각)를 해도 지우면 그만이지만, 피지컬 AI는 기계 파손과 인명 피해로 직결되기에 <strong>'생존 능력'과 '안전'</strong>이 최우선입니다.</p>
+        </div>
+    </section>
+
+    <!-- Section 2: Anatomy -->
+    <section id="anatomy" class="section anatomy-section">
+        <h2 class="section-title">로봇 해부학: 체화된 인공지능 (Embodied AI)</h2>
+        <p class="section-desc">"컴퓨터가 인간처럼 생각하려면 텍스트 학습을 넘어 3차원 공간 속에서 몸(Body)을 가지고 직접 부딪히며 공간 지능(Spatial Intelligence)을 획득해야 합니다." - Fei-Fei Li</p>
+        
+        <div class="academic-venn">
+            <div class="venn-circle vc-1"><span>컴퓨터 과학<br>(AI/ML)</span></div>
+            <div class="venn-circle vc-2"><span>기계 공학<br>(Robotics)</span></div>
+            <div class="venn-circle vc-3"><span>인지 과학<br>(Cognitive)</span></div>
+            <div class="venn-center"><strong>Embodied AI</strong></div>
+        </div>
+
+        <div class="anatomy-container" style="margin-top: 40px;">
+            <div class="anatomy-graphics">
+                <div class="robot-silhouette"></div>
+                <!-- Nodes -->
+                <div class="node node-brain" data-target="info-brain">
+                    <div class="pulse"></div>
+                </div>
+                <div class="node node-muscle" data-target="info-muscle">
+                    <div class="pulse"></div>
+                </div>
+                <div class="node node-sim" data-target="info-sim">
+                    <div class="pulse"></div>
+                </div>
+            </div>
+            
+            <div class="anatomy-info">
+                <div id="info-brain" class="info-panel active">
+                    <h3>월드 파운데이션 모델 (WFM)</h3>
+                    <p class="subtitle">세상의 법칙을 이해하는 거대한 뇌</p>
+                    <p>중력, 마찰력을 학습해 "컵을 밀면 깨진다"는 물리적 인과관계를 미리 예측합니다.</p>
+                </div>
+                <div id="info-muscle" class="info-panel">
+                    <h3>로보틱스 파운데이션 모델 (RFM)</h3>
+                    <p class="subtitle">생각을 행동으로 바꾸는 신경망</p>
+                    <p>시각과 언어를 인식해 수많은 관절과 모터에 정밀한 물리적 제어 명령을 내립니다.</p>
+                </div>
+                <div id="info-sim" class="info-panel">
+                    <h3>매트릭스 시뮬레이터</h3>
+                    <p class="subtitle">넘어짐을 허락하는 가상 훈련장</p>
+                    <p>로봇이 현실로 나오기 전, 수천만 번 넘어져보며 안전하게 학습하는 극한의 가상 환경입니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Challenge + Breakthrough (Merged) -->
+    <section id="challenge" class="section challenge-section">
+        <h2 class="section-title">통곡의 벽과 마스터 키</h2>
+        <p class="section-desc">로봇이 실패하는 이유를 직접 체험하고, 그 해결책을 활성화해 보세요.</p>
+
+        <!-- Inner Sub-Tabs -->
+        <div class="inner-tabs">
+            <button class="inner-tab-btn active" id="tab-wall" onclick="switchInnerTab('wall')">🧱 통곡의 벽 (장벽 체험)</button>
+            <button class="inner-tab-btn" id="tab-key" onclick="switchInnerTab('key')">🔑 마스터 키 (해결책)</button>
+        </div>
+
+        <!-- Sub-section: Wall -->
+        <div id="inner-wall" class="inner-tab-content">
+            <div class="simulation-dashboard">
+                <div class="dashboard-controls">
+                    <button class="challenge-btn error-btn" data-error="data">
+                        <i data-lucide="database"></i>
+                        장벽 1: 데이터 부족
+                    </button>
+                    <button class="challenge-btn error-btn" data-error="sim2real">
+                        <i data-lucide="alert-triangle"></i>
+                        장벽 2: Sim2Real 격차
+                    </button>
+                    <button class="challenge-btn error-btn" data-error="latency">
+                        <i data-lucide="cpu"></i>
+                        장벽 3: 연산 지연
+                    </button>
+                </div>
+                
+                <div class="simulation-stage">
+                    <div id="robot-avatar" class="robot-avatar idle"></div>
+                    <div id="sim-message" class="sim-message">시뮬레이션을 시작할 장벽을 선택하세요.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sub-section: Breakthrough Keys -->
+        <div id="inner-key" class="inner-tab-content" style="display:none;">
+            <div class="keys-grid">
+                <div class="key-card" data-key="pinn">
+                    <div class="key-icon"><i data-lucide="binary"></i></div>
+                    <h3>합성 데이터 + PINN</h3>
+                    <p>뉴턴의 법칙을 강제로 학습시킨 인공 데이터를 무한 생성하여 빈약한 데이터를 극복합니다.</p>
+                    <button class="activate-btn">활성화</button>
+                </div>
+                <div class="key-card" data-key="closedloop">
+                    <div class="key-icon"><i data-lucide="refresh-cw"></i></div>
+                    <h3>폐루프 실증</h3>
+                    <p>현실의 실패 데이터가 가상의 시뮬레이터로 피드백되어 자가 진화하는 생태계를 구축합니다.</p>
+                    <button class="activate-btn">활성화</button>
+                </div>
+                <div class="key-card" data-key="edgeai">
+                    <div class="key-icon"><i data-lucide="zap"></i></div>
+                    <h3>엣지 AI 압축</h3>
+                    <p>거대한 AI 모델의 불필요한 부분을 잘라내어, 클라우드 연결 없이도 즉각 제어합니다.</p>
+                    <button class="activate-btn">활성화</button>
+                </div>
+                <div class="key-card" data-key="roboguard">
+                    <div class="key-icon"><i data-lucide="shield"></i></div>
+                    <h3>로보가드</h3>
+                    <p>위험을 감지하면 시스템이 오류를 무시하고 0.01초 내에 안전하게 행동을 차단합니다.</p>
+                    <button class="activate-btn">활성화</button>
+                </div>
+            </div>
+            
+            <div class="breakthrough-visual">
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Fixing the Robot...</span>
+                </div>
+                <div id="repaired-robot" class="robot-avatar recovering hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Future Map -->
+    <section id="future" class="section future-section">
+        <h2 class="section-title">2030 미래 인프라 전망 및 국가 전략</h2>
+        <p class="section-desc">피지컬 AI가 재편할 대한민국의 차세대 산업 지도와 글로벌 패권 경쟁 속 독보적 위치입니다.</p>
+        
+        <div class="strategy-table-container">
+            <table class="strategy-table">
+                <thead>
+                    <tr>
+                        <th>국가</th>
+                        <th>핵심 전략</th>
+                        <th>포지셔닝 분석</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>🇺🇸 미국</td>
+                        <td>AI 에이전트 선도</td>
+                        <td>소프트웨어 기술(WFM, LLM) 지배력 및 실리콘밸리 자본력 확보</td>
+                    </tr>
+                    <tr>
+                        <td>🇨🇳 중국</td>
+                        <td>물량 공세 & 공급망</td>
+                        <td>거대한 내수 시장 확보, 저가형 휴머노이드 양산 인프라 구축</td>
+                    </tr>
+                    <tr class="highlight-kr">
+                        <td>🇰🇷 한국</td>
+                        <td>극한의 데이터 & 제조</td>
+                        <td>세계 1위 로봇 밀도. 반도체, 자동차, 조선 등 피지컬 AI 최적의 고도 제조 데이터 인프라 독점</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="future-grid" style="margin-top: 50px;">
+            <div class="future-card">
+                <div class="future-img">
+                    <img src="assets/future_ship.png" alt="조선/방위 산업" class="zoomable" onclick="openLightbox(this.src)" style="width:100%; height:100%; object-fit:cover; cursor:zoom-in;">
+                </div>
+                <div class="future-content">
+                    <h3>조선/방위 산업</h3>
+                    <p>스스로 판단해 위험 구역을 용접·도장하는 로봇, 험지 자율주행 정찰 무인기</p>
+                </div>
+            </div>
+            <div class="future-card">
+                <div class="future-img">
+                    <img src="assets/future_mobility.png" alt="스마트 모빌리티" class="zoomable" onclick="openLightbox(this.src)" style="width:100%; height:100%; object-fit:cover; cursor:zoom-in;">
+                </div>
+                <div class="future-content">
+                    <h3>스마트 모빌리티</h3>
+                    <p>센서 퓨전 기술로 0.1초 만에 빙판길을 감지하고 제동하는 자율주행차 및 UAM</p>
+                </div>
+            </div>
+            <div class="future-card">
+                <div class="future-img">
+                    <img src="https://images.unsplash.com/photo-1531746790731-6c087fecd65a?auto=format&fit=crop&q=80&w=800" alt="AI 로보틱스" class="zoomable" onclick="openLightbox(this.src)" style="width:100%; height:100%; object-fit:cover; cursor:zoom-in;">
+                </div>
+                <div class="future-content">
+                    <h3>AI 로보틱스</h3>
+                    <p>"부드러운 딸기는 살살 집어줘"라는 언어를 힘으로 변환하는 다목적 휴머노이드</p>
+                </div>
+            </div>
+            <div class="future-card">
+                <div class="future-img">
+                    <img src="https://images.unsplash.com/photo-1480694313141-fce5e697ee25?auto=format&fit=crop&q=80&w=800" alt="스마트 스페이스" class="zoomable" onclick="openLightbox(this.src)" style="width:100%; height:100%; object-fit:cover; cursor:zoom-in;">
+                </div>
+                <div class="future-content">
+                    <h3>스마트 스페이스</h3>
+                    <p>현실을 클라우드에 3D로 복제하여 수백 대의 로봇을 충돌 없이 관제하는 디지털 트윈</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Quiz -->
+    <section id="quiz" class="section quiz-section">
+        <h2 class="section-title">테크 토크방 & 미니 퀴즈</h2>
+        <p class="section-desc">오늘 배운 내용을 토대로 퀴즈를 풀고 마스터 연구원 인증서를 획득하세요.</p>
+        
+        <div class="quiz-container">
+            <div class="quiz-card" id="q1">
+                <h3>Q1. 가상 세계(Sim)와 현실(Real)의 환경적 차이로 인해 로봇이 오작동하는 현상은?</h3>
+                <div class="quiz-options">
+                    <button class="quiz-btn" onclick="checkQuiz(1, this)" data-correct="false">데이터 지연(Latency)</button>
+                    <button class="quiz-btn" onclick="checkQuiz(1, this)" data-correct="true">Sim2Real 격차</button>
+                    <button class="quiz-btn" onclick="checkQuiz(1, this)" data-correct="false">환각(Hallucination)</button>
+                </div>
+                <div class="quiz-feedback" id="feedback-1" style="display:none;">
+                    <p><strong>해설:</strong> Sim2Real 격차란 완벽한 가상 시뮬레이션(Sim)에서 학습을 마친 로봇이 중력, 마찰력 등 수많은 변수가 존재하는 현실(Real) 세계에 나왔을 때 제대로 작동하지 못하는 물리적 한계를 뜻합니다.</p>
+                    <button class="challenge-btn" onclick="nextQuiz(1)" style="width:100%; justify-content:center; margin-top:15px;">다음 문제 &rarr;</button>
+                </div>
+            </div>
+            
+            <div class="quiz-card" id="q2" style="display:none;">
+                <h3>Q2. 피지컬 AI가 중력, 마찰력 등 물리 법칙을 학습하는 두뇌 모델은?</h3>
+                <div class="quiz-options">
+                    <button class="quiz-btn" onclick="checkQuiz(2, this)" data-correct="false">로보틱스 모델 (RFM)</button>
+                    <button class="quiz-btn" onclick="checkQuiz(2, this)" data-correct="false">언어 모델 (LLM)</button>
+                    <button class="quiz-btn" onclick="checkQuiz(2, this)" data-correct="true">월드 모델 (WFM)</button>
+                </div>
+                <div class="quiz-feedback" id="feedback-2" style="display:none;">
+                    <p><strong>해설:</strong> 월드 파운데이션 모델(WFM)은 세상의 물리적 법칙을 사전에 학습하여 로봇이 현실 세계의 물리적 결과('이렇게 밀면 깨지겠지')를 예측할 수 있게 해주는 핵심 기초 두뇌입니다.</p>
+                    <button class="challenge-btn" onclick="nextQuiz(2)" style="width:100%; justify-content:center; margin-top:15px;">다음 문제 &rarr;</button>
+                </div>
+            </div>
+            
+            <div class="quiz-card" id="q3" style="display:none;">
+                <h3>Q3. 다음 중 대한민국 피지컬 AI 산업의 강점으로 볼 수 없는 것은?</h3>
+                <div class="quiz-options">
+                    <button class="quiz-btn" onclick="checkQuiz(3, this)" data-correct="false">세계 최고 수준의 로봇 밀도</button>
+                    <button class="quiz-btn" onclick="checkQuiz(3, this)" data-correct="false">고도화된 제조 데이터 인프라</button>
+                    <button class="quiz-btn" onclick="checkQuiz(3, this)" data-correct="true">저렴한 노동력을 통한 저가 양산</button>
+                </div>
+                <div class="quiz-feedback" id="feedback-3" style="display:none;">
+                    <p><strong>해설:</strong> 대한민국은 저가 양산이 아닌 '세계 1위 로봇 밀도'와 '고도로 축적된 최첨단 제조(반도체, 자동차 등) 데이터'를 바탕으로 프리미엄 피지컬 AI 산업의 우위를 점하고 있습니다.</p>
+                    <button class="challenge-btn" onclick="nextQuiz(3)" style="width:100%; justify-content:center; margin-top:15px;">결과 확인하기 &rarr;</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quiz Result Screen -->
+        <div id="quiz-result" style="display:none;" class="quiz-card" style="text-align:center; padding:50px;">
+            <div style="text-align:center;">
+                <div id="result-icon" style="font-size:4rem; margin-bottom:20px;">🎉</div>
+                <h3 id="result-title" style="font-size:1.8rem; margin-bottom:15px; color:var(--blue-main);"></h3>
+                <p id="result-score" style="font-size:1.1rem; color:var(--text-secondary); margin-bottom:35px;"></p>
+                <div style="display:flex; gap:15px; justify-content:center; flex-wrap:wrap;">
+                    <button id="cert-btn" onclick="document.getElementById('certificate-modal').style.display='flex'; lucide.createIcons();" class="challenge-btn" style="display:none; background:#00FF00; color:#000; border:none; font-weight:bold; font-size:1rem; padding:14px 30px;">
+                        🏆 인증서 보기
+                    </button>
+                    <button onclick="retryQuiz()" class="challenge-btn" style="font-size:1rem; padding:14px 30px;">
+                        🔄 다시 풀기
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="certificate-modal" class="modal">
+            <div class="modal-content">
+                <i data-lucide="award" class="award-icon"></i>
+                <h2>피지컬 AI 마스터 연구원 인증</h2>
+                <p style="margin: 15px 0;">축하합니다! 모든 테스트를 통과하셨습니다.</p>
+                <p style="margin-bottom: 30px; color:var(--text-secondary);">당신은 이제 행동하는 AI의 시대를 이끌 준비가 되었습니다.</p>
+                <button onclick="document.getElementById('certificate-modal').style.display='none'" class="challenge-btn" style="background:transparent; border-color:#00FF00; color:#00FF00;">닫기</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Physical AI Lab Experience.</p>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" onclick="closeLightbox()" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.92); z-index:9000; justify-content:center; align-items:center; cursor:zoom-out;">
+        <img id="lightbox-img" src="" alt="확대 이미지" style="max-width:90vw; max-height:90vh; border-radius:12px; box-shadow:0 0 60px rgba(0,0,0,0.8); object-fit:contain;">
+        <button onclick="closeLightbox()" style="position:fixed; top:20px; right:30px; background:transparent; border:none; color:#fff; font-size:2.5rem; cursor:pointer; line-height:1;">✕</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
